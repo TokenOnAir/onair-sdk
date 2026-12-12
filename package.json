@@ -1,0 +1,35 @@
+{
+  "name": "@ojapredict/sdk",
+  "version": "0.1.0",
+  "private": false,
+  "type": "module",
+  "description": "TypeScript Builder SDK for OnAir: exact Base L2 FPMM math parity, builderId attribution, shareable prediction slip codes, USDT multi-rail routing, and earnings simulator.",
+  "author": "RSA",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/TokenOnAir/onair-sdk.git"
+  },
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "viem": "^2.40.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.0",
+    "vitest": "^4.0.0"
+  }
+}
