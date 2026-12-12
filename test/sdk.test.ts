@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { verifyTypedData } from "viem";
 import { privateKeyToAccount } from "viem/accounts";
 import {
-  OjaPredictClient,
+  OnAirClient,
   buildBuyOrderTypedData,
   buildSellOrderTypedData,
   calculateCryptoRailFee,
@@ -21,7 +21,7 @@ import {
   simulateMonthlyBuilderEarnings,
 } from "../src/index.js";
 
-describe("@ojapredict/sdk (USDT Edition)", () => {
+describe("@tokenonair/sdk (USDT Edition)", () => {
   it("computes exact 5-way inclusive fee split + LP anti-arb spread summing to totalFee", () => {
     const gross = 100_000_000n; // $100 USDT
     const split = computeFeeSplit(gross, 100n, true);
@@ -191,8 +191,8 @@ describe("@ojapredict/sdk (USDT Edition)", () => {
     expect(earnings.totalMonthlyNgn).toBeCloseTo(4260 * 1550, 0);
   });
 
-  it("encodes calldata cleanly from OjaPredictClient", () => {
-    const client = new OjaPredictClient({
+  it("encodes calldata cleanly from OnAirClient", () => {
+    const client = new OnAirClient({
       builderSlug: "yaba-dev",
       customFeeBps: 100,
       contracts: {
@@ -220,7 +220,7 @@ describe("@ojapredict/sdk (USDT Edition)", () => {
     const router = "0x1111111111111111111111111111111111111111" as const;
     const market = "0x4444444444444444444444444444444444444444" as const;
 
-    const baseClient = new OjaPredictClient({
+    const baseClient = new OnAirClient({
       builderSlug: "lagos-footy-bot",
       chainId: 84532, // Base Sepolia
       contracts: { predictionRouter: router },

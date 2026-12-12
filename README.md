@@ -1,10 +1,10 @@
-# OnAir TypeScript SDK (`@ojapredict/sdk`)
+# OnAir TypeScript SDK (`@tokenonair/sdk`)
 
 TypeScript builder SDK for **OnAir** prediction markets (`tokenonair.com`):
 
 - **Exact `bigint` FPMM market math** (`quoteBuy`, `quoteSell`, `getProbabilities`, `getQuotedPrices`, `computeFeeSplit`) matching on-chain 6-decimal USDT settlement
 - **Builder attribution & earnings** (`encodeBuilderId`, `encodeSlipCode`, `decodeSlipCode`, `simulateMonthlyBuilderEarnings`)
-- **`OjaPredictClient`** for quoting trades, encoding router/builder calldata, and generating shareable `PRED-` prediction slips
+- **`OnAirClient`** for quoting trades, encoding router/builder calldata, and generating shareable `PRED-` prediction slips
 - **EIP-712 gasless order helpers** (`buildBuyOrderTypedData`, `buildSellOrderTypedData`)
 - **Multi-rail USDT deposit/withdraw helpers** (`listCryptoDepositRails`, `getCryptoDepositInstruction`, `calculateCryptoRailFee`) for BEP-20, Base USDT0, Opera MiniPay, and TRC-20
 
@@ -21,9 +21,9 @@ pnpm build
 ## Quick Example
 
 ```ts
-import { OjaPredictClient, quoteBuy, USDT_SCALE } from "@ojapredict/sdk";
+import { OnAirClient, quoteBuy, USDT_SCALE } from "@tokenonair/sdk";
 
-const client = new OjaPredictClient({
+const client = new OnAirClient({
   builderSlug: "lagos-footy-bot",
   customFeeBps: 75,
 });
