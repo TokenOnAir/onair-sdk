@@ -1,0 +1,59 @@
+import { describe, expect, it } from "vitest";
+import { decodeFunctionData } from "viem";
+import {
+  POOL_MARKET_ABI,
+  encodePoolBuy,
+  maxMakerLossBps,
+  poolChanceYesBps,
+  quotePoolBuy,
+  quotePoolSell,
+  withSlippage,
+} from "../src/index.js";
+
+const E18 = 10n ** 18n;
+// A $1,000 pot opened at 50/50, as the contract sets it up.
+const half = 707106781186547524400n;
+const open = { pot: 1000n * E18, yesShares: half, noShares: half, feeBps: 180 };
+
+describe("pool market quotes", () => {
+  it("moves the chance up for the side bought and keeps every share worth at least 1", () => {
+    const q = quotePoolBuy(open, true, 100n * E18);
+    expect(q.fee).toBe(18n * 10n ** 17n);
+    expect(q.chanceYesBps).toBeGreaterThan(5000);
+    expect(q.payoutIfWins).toBeGreaterThanOrEqual(q.shares);
+    expect(poolChanceYesBps(half, half)).toBe(5000);
+  });
+
+  it("never returns more than was paid on an instant round trip", () => {
+    const amount = 250n * E18;
+    for (const isYes of [true, false]) {
+      const b = quotePoolBuy(open, isYes, amount);
+      const after = {
+        ...open,
+        pot: open.pot + amount - b.fee,
+        yesShares: open.yesShares + (isYes ? b.shares : 0n),
+        noShares: open.noShares + (isYes ? 0n : b.shares),
+      };
+      const s = quotePoolSell(after, isYes, b.shares);
+      expect(s.amountOut).toBeLessThan(amount);
+      expect(s.amountOut).toBeGreaterThan((amount * 96n) / 100n);
+    }
+  });
+
+  it("encodes a buy with the slippage floor and no tipster by default", () => {
+    const tx = encodePoolBuy({
+      market: "0x0000000000000000000000000000000000000001",
+      isYes: false,
+      amountIn: 5n * E18,
+      minShares: withSlippage(1000n, 100),
+    });
+    const { functionName, args } = decodeFunctionData({ abi: POOL_MARKET_ABI, data: tx.data });
+    expect(functionName).toBe("buy");
+    expect(args).toEqual([false, 5n * E18, 990n, `0x${"0".repeat(64)}`]);
+  });
+
+  it("states the market maker's maximum loss", () => {
+    expect(maxMakerLossBps(5000)).toBe(2929);
+    expect(maxMakerLossBps(2000)).toBe(maxMakerLossBps(8000));
+  });
+});

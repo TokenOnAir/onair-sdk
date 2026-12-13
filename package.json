@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": false,
   "type": "module",
-  "description": "TypeScript Builder SDK for OnAir: exact Base L2 FPMM math parity, builderId attribution, shareable prediction slip codes, USDT multi-rail routing, and earnings simulator.",
+  "description": "TypeScript SDK for OnAir prediction markets: pool market quotes and transactions on BNB Chain, tipster credit, and shareable slip codes.",
   "author": "RSA",
   "license": "MIT",
   "repository": {

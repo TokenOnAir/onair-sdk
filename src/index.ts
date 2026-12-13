@@ -5,3 +5,5 @@ export * from "./ramp.js";
 export * from "./abis.js";
 export * from "./eip712.js";
 export * from "./client.js";
+export * from "./poolAbis.js";
+export * from "./pool.js";
