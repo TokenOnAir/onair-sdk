@@ -1,6 +1,6 @@
 # OnAir SDK (`@tokenonair/sdk`)
 
-Bring [OnAir](https://app.tokenonair.com) prediction markets to your own app, bot or site, and earn from the trades you send.
+Bring [OnAir](https://tokenonair.com) prediction markets to your own app, bot or site, and earn from the trades you send.
 
 - **Pool markets on BNB Chain**: exact quotes and ready-to-send transactions for buying, selling and collecting
 - **Tipster credit**: add your handle to a trade and earn 45% of the trading fee ($0.81 for every $100 traded) once you are approved
@@ -63,7 +63,7 @@ The payout is an estimate. It changes as other people trade, until the market cl
 
 ## Get approved to earn
 
-Any handle can be added to a trade, but only approved handles earn. Apply on the **Earn** tab at [app.tokenonair.com](https://app.tokenonair.com).
+Any handle can be added to a trade, but only approved handles earn. Apply on the **Earn** tab at [tokenonair.com](https://tokenonair.com).
 
 ## Older order-book API
 
