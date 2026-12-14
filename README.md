@@ -3,7 +3,7 @@
 Bring [OnAir](https://tokenonair.com) prediction markets to your own app, bot or site, and earn from the trades you send.
 
 - **Pool markets on BNB Chain**: exact quotes and ready-to-send transactions for buying, selling and collecting
-- **Tipster credit**: add your handle to a trade and earn 45% of the trading fee ($0.81 for every $100 traded)
+- **Tipster credit**: add your handle to a trade and earn 25% of the trading fee ($0.88 for every $100 traded)
 - **Slip codes**: share a pick as a short code or link
 - **Contract ABIs** for viem
 
@@ -31,14 +31,14 @@ const pool = {
   pot: 150n * 10n ** 18n,
   yesShares: 106_066_017_177_982_128_660n,
   noShares: 106_066_017_177_982_128_660n,
-  feeBps: 180,
+  feeBps: 350,
 };
 
 const amountIn = 5n * 10n ** 18n; // 5 USDT, 18 decimals on BNB Chain
 const quote = quotePoolBuy(pool, true, amountIn);
 
-quote.payoutIfWins; // 9_380_887_523_283_811_027n, about 9.38 USDT if Yes wins
-quote.chanceYesBps; // 5311, Yes moves from 50% to 53%
+quote.payoutIfWins; // 9_225_303_950_264_318_554n, about 9.23 USDT if Yes wins
+quote.chanceYesBps; // 5306, Yes moves from 50% to 53%
 
 // The user approves amountIn of USDT for the market, then sends this from their own wallet.
 const tx = encodePoolBuy({

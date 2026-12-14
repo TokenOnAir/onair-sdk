@@ -13,12 +13,12 @@ import {
 const E18 = 10n ** 18n;
 // A $1,000 pot opened at 50/50, as the contract sets it up.
 const half = 707106781186547524400n;
-const open = { pot: 1000n * E18, yesShares: half, noShares: half, feeBps: 180 };
+const open = { pot: 1000n * E18, yesShares: half, noShares: half, feeBps: 350 };
 
 describe("pool market quotes", () => {
   it("moves the chance up for the side bought and keeps every share worth at least 1", () => {
     const q = quotePoolBuy(open, true, 100n * E18);
-    expect(q.fee).toBe(18n * 10n ** 17n);
+    expect(q.fee).toBe(35n * 10n ** 17n);
     expect(q.chanceYesBps).toBeGreaterThan(5000);
     expect(q.payoutIfWins).toBeGreaterThanOrEqual(q.shares);
     expect(poolChanceYesBps(half, half)).toBe(5000);
@@ -36,7 +36,7 @@ describe("pool market quotes", () => {
       };
       const s = quotePoolSell(after, isYes, b.shares);
       expect(s.amountOut).toBeLessThan(amount);
-      expect(s.amountOut).toBeGreaterThan((amount * 96n) / 100n);
+      expect(s.amountOut).toBeGreaterThan((amount * 92n) / 100n);
     }
   });
 
