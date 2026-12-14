@@ -57,3 +57,17 @@ describe("pool market quotes", () => {
     expect(maxMakerLossBps(2000)).toBe(maxMakerLossBps(8000));
   });
 });
+
+describe("tipsters without sign-up", () => {
+  it("turns a wallet into a handle and back, and into the ID the contracts pay directly", async () => {
+    const { encodeBuilderId, isValidBuilderSlug, walletFromHandle, walletHandle } = await import("../src/builder.js");
+    for (const a of ["0x230d48CbC670Ad9dA39745e182a4c39Fdc81E1C9", "0x0000000000000000000000000000000000000001", "0xffffffffffffffffffffffffffffffffffffffff"]) {
+      const handle = walletHandle(a);
+      expect(isValidBuilderSlug(handle)).toBe(true);
+      expect(walletFromHandle(handle)?.toLowerCase()).toBe(a.toLowerCase());
+      expect(encodeBuilderId(handle)).toBe(`0x${"0".repeat(24)}${a.slice(2).toLowerCase()}`);
+    }
+    for (const other of ["lagos-footy", "w".repeat(32), `w${"z".repeat(31)}`, `w${"0".repeat(31)}`, "warri-tips"]) expect(walletFromHandle(other)).toBe(null);
+    expect(encodeBuilderId("warri-tips")).toMatch(/^0x(?!0{24})/);
+  });
+});

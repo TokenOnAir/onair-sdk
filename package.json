@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": false,
   "type": "module",
-  "description": "TypeScript SDK for OnAir prediction markets: pool market quotes and transactions on BNB Chain, tipster credit, and shareable slip codes.",
+  "description": "TypeScript SDK for OnAir on BNB Chain: pool market quotes, calldata encoders, ABIs, tipster wallet handles, and shareable slips.",
   "author": "RSA",
   "license": "MIT",
   "repository": {

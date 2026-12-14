@@ -3,7 +3,7 @@
 Bring [OnAir](https://tokenonair.com) prediction markets to your own app, bot or site, and earn from the trades you send.
 
 - **Pool markets on BNB Chain**: exact quotes and ready-to-send transactions for buying, selling and collecting
-- **Tipster credit**: add your handle to a trade and earn 45% of the trading fee ($0.81 for every $100 traded) once you are approved
+- **Tipster credit**: add your handle to a trade and earn 45% of the trading fee ($0.81 for every $100 traded)
 - **Slip codes**: share a pick as a short code or link
 - **Contract ABIs** for viem
 
@@ -24,7 +24,7 @@ pnpm build
 ## Buy in a pool market
 
 ```ts
-import { encodeBuilderId, encodePoolBuy, quotePoolBuy, withSlippage } from "@tokenonair/sdk";
+import { encodeBuilderId, encodePoolBuy, quotePoolBuy, walletHandle, withSlippage } from "@tokenonair/sdk";
 
 // Read these four numbers from the market with POOL_MARKET_ABI.
 const pool = {
@@ -46,7 +46,7 @@ const tx = encodePoolBuy({
   isYes: true,
   amountIn,
   minShares: withSlippage(quote.shares), // refuses a price more than 2% worse
-  tipsterId: encodeBuilderId("lagos-footy"), // your handle
+  tipsterId: encodeBuilderId(walletHandle("0x2222222222222222222222222222222222222222")), // the wallet that earns
 });
 ```
 
@@ -59,15 +59,11 @@ The payout is an estimate. It changes as other people trade, until the market cl
 | `encodePoolBuy`, `encodePoolSell` | Build a trade |
 | `encodePoolClaim` | Collect a win or a refund |
 | `encodePoolClaimFees` | Collect your fees |
-| `encodePoolOpen`, `maxMakerLossBps` | Fund a market, if you are its market maker |
+| `encodePoolAdd`, `maxMakerLossBps` | Add money to a pot for a share of the fees, and see the most it can lose |
 
-## Get approved to earn
+## Earn without signing up
 
-Any handle can be added to a trade, but only approved handles earn. Apply on the **Earn** tab at [tokenonair.com](https://tokenonair.com).
-
-## Older order-book API
-
-`OnAirClient`, `quoteBuy`, `quoteSell` and the EIP-712 order helpers belong to the older order-book API. They use 6-decimal amounts and stay exported for existing code. Use pool markets for new work.
+Every wallet has a handle. Make it with `walletHandle(address)`, or copy it from your link on the **Earn** tab at [tokenonair.com](https://tokenonair.com). Fees go to that wallet and are sent automatically. A name you make up belongs to no wallet and earns nothing.
 
 ## Documentation
 
