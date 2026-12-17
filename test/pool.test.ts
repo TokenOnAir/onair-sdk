@@ -1,8 +1,14 @@
 import { describe, expect, it } from "vitest";
 import { decodeFunctionData } from "viem";
 import {
+  HOUSE_VAULT_ABI,
   POOL_MARKET_ABI,
+  VAULT_FEE_SHARE_BPS,
   encodePoolBuy,
+  encodeVaultCancelRedeem,
+  encodeVaultClaimRedeem,
+  encodeVaultDeposit,
+  encodeVaultRequestRedeem,
   maxMakerLossBps,
   poolChanceYesBps,
   quotePoolBuy,
@@ -55,6 +61,28 @@ describe("pool market quotes", () => {
   it("states the market maker's maximum loss", () => {
     expect(maxMakerLossBps(5000)).toBe(2929);
     expect(maxMakerLossBps(2000)).toBe(maxMakerLossBps(8000));
+  });
+
+  it("encodes house vault deposits and async redemptions", () => {
+    const vault = "0x0000000000000000000000000000000000000002" as const;
+    const lp = "0x0000000000000000000000000000000000000003" as const;
+    expect(VAULT_FEE_SHARE_BPS).toBe(3500);
+    expect(decodeFunctionData({ abi: HOUSE_VAULT_ABI, data: encodeVaultDeposit({ vault, assets: 50n * E18, receiver: lp }).data })).toEqual({
+      functionName: "deposit",
+      args: [50n * E18, lp],
+    });
+    expect(decodeFunctionData({ abi: HOUSE_VAULT_ABI, data: encodeVaultRequestRedeem({ vault, shares: 10n * E18 }).data })).toEqual({
+      functionName: "requestRedeem",
+      args: [10n * E18],
+    });
+    expect(decodeFunctionData({ abi: HOUSE_VAULT_ABI, data: encodeVaultClaimRedeem({ vault, receiver: lp, minAssetsOut: 49n * E18 }).data })).toEqual({
+      functionName: "claimRedeem",
+      args: [lp, 49n * E18],
+    });
+    expect(decodeFunctionData({ abi: HOUSE_VAULT_ABI, data: encodeVaultCancelRedeem(vault).data })).toEqual({
+      functionName: "cancelRedeem",
+      args: undefined,
+    });
   });
 });
 
